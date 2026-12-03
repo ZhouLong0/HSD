@@ -1,0 +1,20 @@
+{
+    "htstep": {
+        "dataset_dir": "data/htstep",
+        "annotations_json": "data/htstep/annotations.json",
+        "taxonomy_csv": "data/htstep/taxonomy.csv",
+        "split": "val_seen",
+        "result_dir": "results/htstep",
+        "video_annots_file": "assets/splits/htstep_val_seen_videos.json",
+        "segment_duration": 2,
+        "sampling_fps": 2,
+        "store_video_segments": false
+    },
+    "ego4dgs": {
+        "base_dir": "data/Ego4dgs/frames",
+        "annotation_root": "data/Ego4dgs/annotations",
+        "split": "val",
+        "extracted_fps": 30.0,
+        "drop_incomplete_last_chunk": true
+    }
+}

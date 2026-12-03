@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+
+# Datasets and run outputs live outside version control.
+data/
+results/
+
+# SLURM / job logs
+*.out
+*.err
