@@ -15,6 +15,9 @@
         "annotation_root": "data/Ego4dgs/annotations",
         "split": "val",
         "extracted_fps": 30.0,
-        "drop_incomplete_last_chunk": true
+        "drop_incomplete_last_chunk": true,
+        "frame_source": "jpeg",
+        "videos_dir": "data/Ego4dgs/raw/v2/full_scale",
+        "decode_device": "cpu"
     }
 }

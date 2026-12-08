@@ -2,8 +2,8 @@ __pycache__/
 *.pyc
 
 # Datasets and run outputs live outside version control.
-data/
-results/
+/data/
+/results/
 
 # SLURM / job logs
 *.out

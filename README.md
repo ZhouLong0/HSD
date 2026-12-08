@@ -75,7 +75,7 @@ data/
 │   └── videos/val_seen/<youtube_id>.{mp4,webm}        # 600 videos, ~57 GB
 └── Ego4dgs/
     ├── annotations/goalstep_val.json
-    └── frames/<video_uid>/000001.jpg ...              # 134 videos, ~1.8 TB
+    └── frames/<video_uid>/000001.jpg ...              # 134 videos, ~2.2 TB
 ```
 
 ### 2.1 HT-Step (validation, seen activities)
@@ -130,9 +130,19 @@ Ego4D needs a signed license, which can take a few days.
    ego4d --output_directory data/Ego4dgs/raw --datasets full_scale \
          --video_uid_file data/Ego4dgs/val_uids.txt -y
    ```
-5. Extract every frame as a JPEG at the native 30 fps. This takes about 1.8 TB, so put the
-   frames on a large disk and symlink or point `configs/datasets.json → ego4dgs.base_dir` at
-   them. The extraction can be sharded:
+5. Choose how HSD reads the frames, with `frame_source` in `configs/datasets.json → ego4dgs`:
+   - `"video"`: every frame is decoded from the videos in `videos_dir`
+     (`data/Ego4dgs/raw/v2/full_scale`, where step 4 puts them) with torchcodec. Nothing to
+     extract.
+   - `"jpeg"` (the default): frames are read from JPEGs extracted at the native 30 fps (below). The paper's
+     numbers were computed this way. Both give the same frames, but the JPEGs carry the
+     compression of the extraction (a mean pixel difference below 1 of 255, PSNR about 46 dB),
+     so Ego4D results with `"video"` can differ slightly from the paper's. The extraction
+     rebuilds the paper's JPEGs byte for byte (OpenCV 4.13).
+
+   To extract the JPEGs: this takes about 2.2 TB, so put the frames on a large disk and
+   symlink or point `configs/datasets.json → ego4dgs.base_dir` at them. The extraction can be
+   sharded:
    ```bash
    for i in $(seq 0 9); do
      python tools/extract_ego4d_frames.py \

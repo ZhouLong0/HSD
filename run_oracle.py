@@ -293,11 +293,11 @@ def _ego4dgs_gt_dataset_class():
             self._configure_gt_chunking(gt_segment_mode, gt_min_segment_frames)
             self._gt_num_frames_by_uid: Dict[str, int] = {}
 
-        def _build_cc_chunks(self, video_uid, all_frame_paths, num_frames):
-            # Ego4D frame counts come from the extracted-frame folder, not the
+        def _build_cc_chunks(self, video_uid, frames, num_frames):
+            # Ego4D frame counts come from the frames (extracted folder or mp4), not the
             # annotation, so record them before _load_cc_segments needs them.
             self._gt_num_frames_by_uid[str(video_uid)] = int(num_frames)
-            return super()._build_cc_chunks(video_uid, all_frame_paths, num_frames)
+            return super()._build_cc_chunks(video_uid, frames, num_frames)
 
         def _groundtruth_frame_ranges(self, video_uid):
             num_frames = self._video_length_frames(video_uid)
@@ -373,6 +373,10 @@ def _build_gt_dataset(
             start_idx=args.start_idx,
             end_idx=args.end_idx,
             cc_max_frames_per_chunk=args.cc_max_frames_per_chunk,
+            # Frame source: "jpeg" (default, the paper's runs) or "video" (decode the mp4, no extracted frames).
+            frame_source=dataset_settings.get("frame_source", "jpeg"),
+            videos_dir=resolve(dataset_settings["videos_dir"]) if dataset_settings.get("videos_dir") else None,
+            decode_device=dataset_settings.get("decode_device", "cpu"),
             **gt_kwargs,
         )
     elif args.dataset == "crosstask":

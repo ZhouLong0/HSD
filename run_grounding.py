@@ -228,6 +228,10 @@ def _build_dataset(
             chunking_mode=args.chunking_mode,
             cc_segments_root=_resolve_project_path(args.cc_segments_root) if args.chunking_mode == "cc_segments" else None,
             cc_max_frames_per_chunk=args.cc_max_frames_per_chunk,
+            # Frame source: "jpeg" (default, the paper's runs) or "video" (decode the mp4, no extracted frames).
+            frame_source=dataset_settings.get("frame_source", "jpeg"),
+            videos_dir=_resolve_project_path(dataset_settings["videos_dir"]) if dataset_settings.get("videos_dir") else None,
+            decode_device=dataset_settings.get("decode_device", "cpu"),
         )
     elif args.dataset == "crosstask":
         from hsd.data.crosstask import CrossTask
